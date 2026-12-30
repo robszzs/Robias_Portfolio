@@ -68,7 +68,17 @@ export function updateMood(art: HTMLElement, action: string) {
   } catch {}
   render();
 }
-badges.onclick = () => awards.showModal();
+badges.onclick = () => {
+  if (awards.open) {
+    awards.close();
+    return;
+  }
+  awards.show();
+  badges.setAttribute("aria-expanded", "true");
+};
+awards.onclose = () => {
+  badges.setAttribute("aria-expanded", String(awards.open));
+};
 const askButton = document.querySelector<HTMLButtonElement>("#ask")!;
 const mini = document.querySelector<HTMLButtonElement>("#mini-buddy")!;
 const artwork = document.querySelector<HTMLElement>(".art")!;
@@ -87,6 +97,7 @@ function toggleChat() {
     chat.close();
     return;
   }
+  awards.close();
   chat.show();
   syncLauncher();
   log.scrollTop = log.scrollHeight;
@@ -104,7 +115,11 @@ chat.onclose = () => {
   }
 };
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && chat.open && !awards.open) {
+  if (event.key !== "Escape") return;
+  if (awards.open) {
+    event.preventDefault();
+    awards.close();
+  } else if (chat.open) {
     event.preventDefault();
     chat.close();
   }
