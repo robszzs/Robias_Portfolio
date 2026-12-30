@@ -625,7 +625,7 @@ footer .row {
   display: flex;
   gap: 7px;
 }
-.buddy-actions button,
+.buddy-actions > button,
 #chat form button {
   background: #102238;
   color: #effff9;
@@ -942,33 +942,43 @@ dialog p a {
   }
 }
 #awards {
-  position: fixed;
-  inset: auto auto 104px 18px;
+  position: absolute;
+  inset: auto 0 calc(100% + 11px) auto;
   margin: 0;
-  width: min(310px, 92vw);
-  max-height: calc(100dvh - 122px);
-  padding: 16px;
-  z-index: 6;
-  box-shadow: 0 16px 45px #0006;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px #00132544;
+  overflow: visible;
+  z-index: 2;
+}
+#awards::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  right: 30px;
+  width: 12px;
+  height: 12px;
+  background: #102238;
+  transform: rotate(45deg);
 }
 #awards h3 {
+  font-size: 16px;
   margin: 0;
-  font-size: 20px;
+}
+#awards button {
+  width: 30px;
+  font-size: 22px;
 }
 #list p {
   max-width: 100%;
+  margin: 4px 0;
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 8px;
   width: 100%;
-  padding: 8px 12px;
-  margin: 6px 0 0;
 }
 #badges[aria-expanded="true"] {
   background: #123b43;
   color: var(--mint);
-}
-@media (max-width: 700px) {
-  #awards {
-    inset: 12px auto auto 4%;
-    max-height: 38dvh;
-    padding: 12px;
-  }
 }

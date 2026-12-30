@@ -76,6 +76,15 @@ badges.onclick = () => {
   awards.show();
   badges.setAttribute("aria-expanded", "true");
 };
+document.addEventListener("click", (event) => {
+  if (
+    awards.open &&
+    event.target instanceof Node &&
+    !badges.contains(event.target) &&
+    !awards.contains(event.target)
+  )
+    awards.close();
+});
 awards.onclose = () => {
   badges.setAttribute("aria-expanded", String(awards.open));
 };
