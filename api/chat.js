@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     )
   )
     return fail(400);
-  const key = process.env.GROQ_API_KEY;
+  const key = process.env.GROQ_API_KEY?.trim() || process.env.Groq_api_key?.trim();
   if (!key) return fail(503);
   const now = Math.floor(Date.now() / 60000);
   if (now !== minute) {

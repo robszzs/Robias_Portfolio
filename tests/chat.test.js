@@ -23,6 +23,7 @@ async function call(turns) {
 }
 test("chat validates input, keeps credentials private and falls back on errors", async (t) => {
   delete process.env.GROQ_API_KEY;
+  delete process.env.Groq_api_key;
   const q = ["What projects?"];
   assert.equal((await call(q)).code, 503);
   assert.equal((await call(["x".repeat(241)])).code, 400);
@@ -37,6 +38,10 @@ test("chat validates input, keeps credentials private and falls back on errors",
     code: 200,
     body: { reply: "Sidequest" },
   });
+  delete process.env.GROQ_API_KEY;
+  process.env.Groq_api_key = "alternate";
+  assert.equal((await call(q)).code, 200);
+  assert.equal(mock.mock.calls[1].arguments[1].headers.Authorization, "Bearer alternate");
   const options = mock.mock.calls[0].arguments[1];
   assert.equal(options.headers.Authorization, "Bearer test-only");
   assert.deepEqual(
