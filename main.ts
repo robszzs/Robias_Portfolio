@@ -1,8 +1,16 @@
-import "@fontsource/anton/latin-400.css";
 import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/space-grotesk/index.css";
 import {
   createIcons,
+  Command,
+  LayoutDashboard,
+  Folder,
+  Layers,
+  User,
+  Mail,
+  PawPrint,
+  MapPin,
+  Globe,
   ArrowDown,
   ArrowUpRight,
   Download,
@@ -10,7 +18,22 @@ import {
   CalendarCheck,
 } from "lucide";
 createIcons({
-  icons: { ArrowDown, ArrowUpRight, Download, CodeXml, CalendarCheck },
+  icons: {
+    Command,
+    LayoutDashboard,
+    Folder,
+    Layers,
+    User,
+    Mail,
+    PawPrint,
+    MapPin,
+    Globe,
+    ArrowDown,
+    ArrowUpRight,
+    Download,
+    CodeXml,
+    CalendarCheck,
+  },
 });
 const art = document.querySelector<HTMLButtonElement>(".art")!;
 const gaze = document.querySelector<SVGGElement>("#gaze")!;
@@ -58,37 +81,33 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 10000);
 
-const skyline = document.querySelector(".skyline")!;
-for (let i = 0; i < 34; i++) {
-  const tower = document.createElement("i");
-  tower.style.height = 20 + Math.round(65 * Math.abs(Math.sin(i * 47.6))) + "%";
-  tower.style.width = 4 + (i % 4) + "%";
-  tower.style.left = (i % 17) * 6 + "%";
-  skyline.append(tower);
-}
-const roles = document.querySelectorAll<HTMLButtonElement>(".roles button");
-const intro = document.querySelector("#intro")!;
-const original = intro.textContent;
-const action = document.querySelector<HTMLAnchorElement>(".blue")!;
-roles.forEach(
-  (button, index) =>
-    (button.onclick = () => {
-      roles.forEach((b) =>
-        b.setAttribute("aria-pressed", String(b === button)),
-      );
-      document.body.classList.toggle("assistant", !!index);
-      intro.textContent = index
-        ? "I manage inboxes, calendars and customer follow-ups so small business owners can focus on their clients."
-        : original;
-      action.href = index ? "#tracking" : "#work";
-      action.firstChild!.textContent = index
-        ? "View sample "
-        : "View projects ";
-    }),
-);
+const hint = document.querySelector(".hint")!;
 art.addEventListener("click", () => {
-  document.querySelector(".hint")!.textContent =
-    art.getAttribute("aria-pressed") === "true"
-      ? "☾ Tap to wake up"
-      : "✦ Tap cat to nap";
+  const asleep = art.getAttribute("aria-pressed") === "true";
+  hint.textContent = asleep ? "Zzz… tap to wake" : "Tap for a catnap";
 });
+const dock = [...document.querySelectorAll<HTMLAnchorElement>("nav a")];
+const sections = dock.map((a) => document.querySelector<HTMLElement>(a.hash)!);
+function followScroll() {
+  let active = 0;
+  sections.forEach((s, i) => {
+    if (s.getBoundingClientRect().top <= innerHeight * 0.38) active = i;
+  });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
+    active = location.hash === "#about" ? dock.length - 2 : dock.length - 1;
+  dock.forEach((a, i) => {
+    if (i === active) a.setAttribute("aria-current", "location");
+    else a.removeAttribute("aria-current");
+  });
+  if (!reduced.matches)
+    art.style.transform =
+      "translateY(" +
+      Math.min(scrollY * 0.055, 12) +
+      "px) rotate(" +
+      Math.min(scrollY * 0.012, 3) +
+      "deg)";
+}
+window.addEventListener("scroll", followScroll, { passive: true });
+window.addEventListener("resize", followScroll);
+window.addEventListener("hashchange", followScroll);
+followScroll();

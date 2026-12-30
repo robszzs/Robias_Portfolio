@@ -14,7 +14,7 @@
       content="Jenwille John V. Robias, a freelance web developer and virtual assistant in Pasig City, PH. He builds websites and handles the admin work that keeps a business running."
     />
     <meta name="author" content="Jenwille John V. Robias" />
-    <meta name="theme-color" content="#18151e" />
+    <meta name="theme-color" content="#081422" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
@@ -97,44 +97,46 @@
   <body id="top">
     <header>
       <a class="brand" href="#top"
-        ><b>JR<span>✦</span></b></a
-      >
-      <nav>
-        <a href="#work">Work</a><a href="#services">Services</a
-        ><a href="#about">About</a>
-      </nav>
-      <a class="pill" href="#contact"
-        >Let's talk <i data-lucide="arrow-up-right"></i
-      ></a>
+        ><i data-lucide="command"></i> jenwille/robias</a
+      ><span class="status">Available for freelance work</span>
     </header>
+    <nav aria-label="Main">
+      <a href="#top"><i data-lucide="layout-dashboard"></i>Home</a
+      ><a href="#work"><i data-lucide="folder"></i>Work</a
+      ><a href="#services"><i data-lucide="layers"></i>Services</a
+      ><a href="#about"><i data-lucide="user"></i>About</a
+      ><a href="#contact"><i data-lucide="mail"></i>Contact</a>
+    </nav>
     <main>
-      <section class="hero">
-        <div>
-          <small><span class="dot"></span>Available for freelance work</small>
-          <h1>Jenwille<br /><span>Robias</span></h1>
-          <div class="roles" role="group" aria-label="Explore my services">
-            <button aria-pressed="true">Web Developer</button
-            ><button aria-pressed="false">Virtual Assistant</button>
+      <section class="board">
+        <div class="profile tile">
+          <div class="identity">
+            <img src="/assets/images/photo.jpg" alt="Jenwille Robias" />
+            <div>
+              <small>Hi, I’m</small>
+              <h1>Jenwille Robias</h1>
+            </div>
           </div>
-          <p id="intro" aria-live="polite">
-            I design and build websites for small businesses, from the first
-            sketch to the last mobile detail.
+          <h2>
+            Web developer <span>&amp;</span><br />virtual assistant<span
+              >.</span
+            >
+          </h2>
+          <p>
+            I build websites and manage the everyday work behind them, from
+            content updates to customer follow-ups.
           </p>
           <div class="actions">
-            <a class="pill blue" href="#work"
-              >View projects <i data-lucide="arrow-down"></i></a
+            <a class="primary" href="#contact"
+              >Get in touch <i data-lucide="arrow-up-right"></i></a
             ><a href="/assets/files/resume.pdf" download
               >Résumé <i data-lucide="download"></i
             ></a>
           </div>
         </div>
-        <div class="scene">
-          <div class="window">
-            <div class="moon"></div>
-            <div class="skyline"></div>
-          </div>
-          <div class="time">Pasig City, PH <time></time></div>
-          <button
+        <div class="buddy tile">
+          <small><i data-lucide="paw-print"></i> Desk buddy</small
+          ><button
             class="art"
             title="Click to let the cat nap or wake up"
             aria-label="Switch the cat between work and sleep"
@@ -225,7 +227,7 @@
               <path d="M151 382l3 -12m15 13 4 -13" stroke-width="3" />
               <path
                 d="M198 383L222 269Q223 259 234 259H449Q461 259 458 272L434 384Z"
-                fill="#b8c7ff"
+                fill="#b2ccea"
               />
               <path d="M209 381l23 -108h218" stroke="white" stroke-width="3" />
               <rect
@@ -257,12 +259,23 @@
                 fill="white"
               />
             </svg></button
-          ><small class="hint">✦ Tap cat to nap</small>
+          ><span class="hint">Tap for a catnap</span>
+        </div>
+        <div class="location tile">
+          <small><i data-lucide="map-pin"></i> Pasig City, PH</small
+          ><time></time><i data-lucide="globe"></i>
+        </div>
+        <div class="tools tile">
+          <small>My toolkit</small>
+          <div class="chips">
+            <span>TypeScript</span><span>Python</span><span>WordPress</span
+            ><span>Wix</span><span>Google Sheets</span>
+          </div>
         </div>
       </section>
       <section id="work">
         <div class="row">
-          <h2>Selected work<span>.</span></h2>
+          <h2>Selected work</h2>
           <a href="https://github.com/robszzs"
             >GitHub <i data-lucide="arrow-up-right"></i
           ></a>
@@ -278,11 +291,14 @@
             <h3>
               <a href="https://sidequest-five-delta.vercel.app/">Sidequest ↗</a>
             </h3>
-            <p>
-              I designed and built a game diary to track hours, rate games and
-              write reviews. The database is paused, so entries won’t load.
-            </p>
-            <a href="https://github.com/robszzs/sidequest">View code ↗</a>
+            <details>
+              <summary>Project details</summary>
+              <p>
+                I designed and built a game diary to track hours, rate games and
+                write reviews. The database is paused, so entries won’t load.
+              </p>
+              <a href="https://github.com/robszzs/sidequest">View code ↗</a>
+            </details>
           </article>
           <article>
             <a class="cover" href="https://balikgamit.site/"
@@ -292,12 +308,15 @@
             /></a>
             <small>02 / Team project · RTU Pasig</small>
             <h3><a href="https://balikgamit.site/">BalikGamit ↗</a></h3>
-            <p>
-              Our team built a lost and found for Rizal Technological
-              University. Students and staff can report, search for and claim
-              items using their university email.
-            </p>
-            <a href="https://github.com/Melloozzz/BalikGamit">View code ↗</a>
+            <details>
+              <summary>Project details</summary>
+              <p>
+                Our team built a lost and found for Rizal Technological
+                University. Students and staff can report, search for and claim
+                items using their university email.
+              </p>
+              <a href="https://github.com/Melloozzz/BalikGamit">View code ↗</a>
+            </details>
           </article>
         </div>
         <article class="sample" id="tracking">
@@ -314,7 +333,7 @@
         </article>
       </section>
       <section id="services">
-        <h2>Services<span>.</span></h2>
+        <h2>Services</h2>
         <div class="grid">
           <div>
             <i data-lucide="code-xml"></i>
@@ -336,26 +355,14 @@
           </div>
         </div>
       </section>
-      <section id="about" class="grid">
-        <img
-          loading="lazy"
-          src="/assets/images/photo.jpg"
-          alt="Jenwille Robias"
-        />
-        <div>
-          <h2>About me<span>.</span></h2>
-          <p>
-            I'm Jenwille John V. Robias, an IT student at Rizal Technological
-            University in Pasig City. I started building apps for myself before
-            taking on client work.
-          </p>
-          <p>
-            When we work together, we’ll start with a short call about your
-            goals and the tools you use. I can stay on after launch to keep the
-            site current and take recurring tasks off your plate.
-          </p>
-          <a href="/assets/files/resume.pdf">Read my résumé ↗</a>
-        </div>
+      <section id="about" class="tile">
+        <h2>Beyond work</h2>
+        <p>
+          I’m Jenwille John V. Robias, an IT student at Rizal Technological
+          University in Pasig City. I enjoy gaming, which is how Sidequest
+          started. I wanted a place to remember what I played and which games
+          I’d go back to.
+        </p>
       </section>
     </main>
     <footer id="contact">
