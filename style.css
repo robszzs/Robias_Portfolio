@@ -933,3 +933,13 @@ dialog p a {
     width: 320px;
   }
 }
+#mini-buddy[aria-expanded="true"] {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 4px #8af3d13d, 0 12px 28px #0006;
+}
+@media (max-width: 850px) {
+  #mini-buddy:not([hidden]) ~ #chat {
+    bottom: 158px;
+    max-height: calc(100dvh - 170px);
+  }
+}

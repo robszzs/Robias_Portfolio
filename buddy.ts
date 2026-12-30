@@ -73,8 +73,11 @@ const askButton = document.querySelector<HTMLButtonElement>("#ask")!;
 const mini = document.querySelector<HTMLButtonElement>("#mini-buddy")!;
 const artwork = document.querySelector<HTMLElement>(".art")!;
 function syncLauncher() {
-  mini.hidden = chat.open || artwork.getBoundingClientRect().bottom > 0;
+  mini.hidden = artwork.getBoundingClientRect().bottom > 0;
   askButton.setAttribute("aria-expanded", String(chat.open));
+  mini.setAttribute("aria-expanded", String(chat.open));
+  mini.title = chat.open ? "Minimize chat" : "Chat with Desk Buddy";
+  mini.setAttribute("aria-label", mini.title);
 }
 new IntersectionObserver(syncLauncher).observe(artwork);
 window.addEventListener("resize", syncLauncher);
