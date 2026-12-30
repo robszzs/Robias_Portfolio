@@ -1,331 +1,358 @@
-<!DOCTYPE html>
-<html lang="en" class="no-js">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jenwille John V. Robias — Web Developer &amp; Virtual Assistant</title>
-<meta name="description" content="Jenwille John V. Robias, a freelance web developer and virtual assistant in Pasig City, PH. He builds websites and handles the admin work that keeps a business running.">
-<meta name="author" content="Jenwille John V. Robias">
-<meta name="theme-color" content="#3D6B5C">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Jenwille John V. Robias — Web Developer &amp; Virtual Assistant">
-<meta property="og:description" content="Websites built. Businesses supported. Freelance web development and virtual assistance, remote from Pasig City, PH.">
-<meta property="og:url" content="https://robias-porfolio.vercel.app/">
-<link rel="canonical" href="https://robias-porfolio.vercel.app/">
-<meta property="og:site_name" content="Jenwille Robias">
-<meta property="og:locale" content="en_PH">
-<meta property="og:image" content="https://robias-porfolio.vercel.app/assets/images/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jenwille John V. Robias — Websites built. Businesses supported.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jenwille John V. Robias — Web Developer &amp; Virtual Assistant">
-<meta name="twitter:description" content="Websites built. Businesses supported. Freelance web development and virtual assistance, remote from Pasig City, PH.">
-<meta name="twitter:image" content="https://robias-porfolio.vercel.app/assets/images/og-image.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Jenwille John V. Robias",
-  "jobTitle": "Web Developer & Virtual Assistant",
-  "url": "https://robias-porfolio.vercel.app/",
-  "image": "https://robias-porfolio.vercel.app/assets/images/photo.jpg",
-  "email": "mailto:robiasjenwille@gmail.com",
-  "address": { "@type": "PostalAddress", "addressLocality": "Pasig City", "addressCountry": "PH" },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Rizal Technological University" },
-  "knowsAbout": ["Web development", "WordPress", "Wix", "JavaScript", "Python", "Virtual assistance", "Google Sheets"],
-  "sameAs": ["https://github.com/robszzs", "https://www.facebook.com/robzz04"]
-}
-</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233D6B5C'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fff' text-anchor='middle'%3EJR%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
-<script>
-  // Intro loader: once per tab session, skipped for reduced motion
-  (function (d) {
-    d.className = "js";
-    try {
-      if (!sessionStorage.getItem("introSeen") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        d.className += " is-loading";
-        sessionStorage.setItem("introSeen", "1");
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>
+      Jenwille John V. Robias — Web Developer &amp; Virtual Assistant
+    </title>
+    <meta
+      name="description"
+      content="Jenwille John V. Robias, a freelance web developer and virtual assistant in Pasig City, PH. He builds websites and handles the admin work that keeps a business running."
+    />
+    <meta name="author" content="Jenwille John V. Robias" />
+    <meta name="theme-color" content="#304ffe" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Jenwille John V. Robias — Web Developer &amp; Virtual Assistant"
+    />
+    <meta
+      property="og:description"
+      content="Websites built. Businesses supported. Freelance web development and virtual assistance, remote from Pasig City, PH."
+    />
+    <meta property="og:url" content="https://robias-porfolio.vercel.app/" />
+    <link rel="canonical" href="https://robias-porfolio.vercel.app/" />
+    <meta property="og:site_name" content="Jenwille Robias" />
+    <meta property="og:locale" content="en_PH" />
+    <meta
+      property="og:image"
+      content="https://robias-porfolio.vercel.app/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Jenwille John V. Robias — Websites built. Businesses supported."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Jenwille John V. Robias — Web Developer &amp; Virtual Assistant"
+    />
+    <meta
+      name="twitter:description"
+      content="Websites built. Businesses supported. Freelance web development and virtual assistance, remote from Pasig City, PH."
+    />
+    <meta
+      name="twitter:image"
+      content="https://robias-porfolio.vercel.app/assets/images/og-image.jpg"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jenwille John V. Robias",
+        "jobTitle": "Web Developer & Virtual Assistant",
+        "url": "https://robias-porfolio.vercel.app/",
+        "image": "https://robias-porfolio.vercel.app/assets/images/photo.jpg",
+        "email": "mailto:robiasjenwille@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pasig City",
+          "addressCountry": "PH"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Rizal Technological University"
+        },
+        "knowsAbout": [
+          "Web development",
+          "WordPress",
+          "Wix",
+          "JavaScript",
+          "Python",
+          "Virtual assistance",
+          "Google Sheets"
+        ],
+        "sameAs": [
+          "https://github.com/robszzs",
+          "https://www.facebook.com/robzz04"
+        ]
       }
-    } catch (e) {}
-  })(document.documentElement);
-</script>
-</head>
-<body>
-
-<div class="loader" aria-hidden="true">
-  <div class="loader-panel">
-    <div class="loader-inner">
-      <div class="loader-track">
-        <div class="cat-walker">
-          <svg class="cat" viewBox="0 0 100 64" width="72" height="46">
-            <g class="cat-bob">
-              <path class="cat-tail" d="M25 33 C 12 31, 7 19, 13 8" />
-              <line class="leg leg-far leg-a" x1="31" y1="40" x2="31" y2="59" />
-              <line class="leg leg-far leg-b" x1="64" y1="40" x2="64" y2="59" />
-              <ellipse cx="48" cy="36" rx="26" ry="12" />
-              <circle cx="77" cy="26" r="10.5" />
-              <polygon points="69,21 71,8 78,17" />
-              <polygon points="79,17 86,8 87,22" />
-              <circle class="cat-eye" cx="82" cy="25" r="1.7" />
-              <line class="leg leg-b" x1="36" y1="40" x2="36" y2="59" />
-              <line class="leg leg-a" x1="59" y1="40" x2="59" y2="59" />
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23304ffe'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fff' text-anchor='middle'%3EJR%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/main.ts"></script>
+  </head>
+  <body id="top">
+    <header>
+      <a class="brand" href="#top"><b>✳︎</b> Jenwille Robias</a>
+      <nav>
+        <a href="#work">Work</a><a href="#services">Services</a
+        ><a href="#about">About</a>
+      </nav>
+      <a class="pill" href="#contact"
+        >Let's talk <i data-lucide="arrow-up-right"></i
+      ></a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small><span class="dot"></span> Available for freelance work</small>
+          <h1>Jenwille<br />Robias<span>.</span></h1>
+          <strong>Web Developer <em>&amp;</em> Virtual Assistant</strong>
+          <p>
+            I build websites and handle the daily admin that keeps small
+            businesses running. Based in Pasig City, Philippines.
+          </p>
+          <div class="actions">
+            <a class="pill blue" href="#work"
+              >View my work <i data-lucide="arrow-down"></i></a
+            ><a href="/assets/files/resume.pdf" download
+              >Résumé <i data-lucide="download"></i
+            ></a>
+          </div>
+        </div>
+        <button
+          class="art"
+          aria-label="Switch the cat between work and sleep"
+          aria-pressed="false"
+        >
+          <svg
+            viewBox="0 0 560 470"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <path
+                id="star"
+                d="M0 -21Q3 -3 17 0Q3 3 0 21Q-3 3 -17 0Q-3 -3 0 -21"
+                fill="var(--blue)"
+                stroke="none"
+              />
+            </defs>
+            <use href="#star" x="76" y="179" />
+            <use href="#star" x="475" y="207" />
+            <use href="#star" x="142" y="62" />
+            <path
+              d="M394 86l13 -28m6 42 27 -20m-16 39 23 -3M103 266l-16 -8m24 -7 -8 -14"
+              stroke="var(--blue)"
+              stroke-width="7"
+            />
+            <path
+              d="M35 402H532M98 419h57m226 0h95M184 419h8"
+              stroke-width="4"
+            />
+            <path
+              d="M159 380C52 395 115 300 61 306C16 312 45 417 160 399"
+              fill="currentColor"
+            />
+            <path
+              d="M147 388Q117 317 172 271Q135 247 150 174L163 65Q165 43 184 56L247 105Q283 98 308 107L367 62Q383 50 384 73L393 200Q405 250 359 280Q402 313 385 390Z"
+              fill="currentColor"
+            />
+            <path
+              d="M179 120L181 82L212 107M342 110L369 86L368 130"
+              fill="var(--paper)"
+            />
+            <g stroke="var(--blue)" stroke-width="14">
+              <path d="M142 192C120 15 395 -18 399 187" />
             </g>
+            <g fill="var(--blue)">
+              <rect
+                x="123"
+                y="164"
+                width="49"
+                height="88"
+                rx="23"
+                transform="rotate(-9 148 208)"
+              />
+              <rect
+                x="372"
+                y="160"
+                width="48"
+                height="87"
+                rx="22"
+                transform="rotate(9 396 202)"
+              />
+            </g>
+            <path
+              stroke="white"
+              stroke-width="3"
+              d="M137 184q-5 11 0 29m270 -34q4 10 0 25"
+            />
+            <g class="eyes" fill="white" stroke="none">
+              <ellipse cx="237" cy="187" rx="26" ry="34" />
+              <ellipse cx="322" cy="187" rx="26" ry="34" />
+              <g id="gaze" fill="currentColor">
+                <ellipse cx="241" cy="193" rx="12" ry="21" />
+                <ellipse cx="326" cy="193" rx="12" ry="21" />
+              </g>
+            </g>
+            <g stroke="white" stroke-width="4">
+              <path class="sleep" d="M214 191q22 20 44 0m42 0q22 20 44 0" />
+              <path
+                d="M261 232q9 11 19 -4q9 14 19 3M276 222h8l-4 5zM185 218l25 6m-22 13 23 -4m140 -13 14 -5m-15 15 15 4"
+              />
+            </g>
+            <path d="M130 388q-3 -41 44 -42q40 0 43 43" fill="white" />
+            <path d="M151 382l3 -12m15 13 4 -13" stroke-width="3" />
+            <path
+              d="M198 383L222 269Q223 259 234 259H449Q461 259 458 272L434 384Z"
+              fill="#b8c7ff"
+            />
+            <path d="M209 381l23 -108h218" stroke="white" stroke-width="3" />
+            <rect
+              x="113"
+              y="383"
+              width="323"
+              height="18"
+              rx="9"
+              fill="#eef1ff"
+            />
+            <path
+              d="M307 311l-15 12 14 11m41 -23 14 12 -15 11m-13 -32 -13 42"
+              stroke="var(--blue)"
+              stroke-width="8"
+            />
+            <path d="M509 351q35 -7 24 17q-6 9 -23 9" />
+            <path
+              fill="var(--blue)"
+              d="M466 338H517L513 390Q512 401 491 401Q470 401 469 390Z"
+            />
+            <path
+              class="steam"
+              d="M483 322c-15 -14 15 -20 0 -34m17 33q-7 -7 2 -18"
+              stroke-width="4"
+            />
+            <path
+              stroke="white"
+              d="M482 364q2 -10 10 -3q9 -7 9 3q0 5 -9 12z"
+              fill="white"
+            />
           </svg>
+        </button>
+      </section>
+      <section id="work">
+        <div class="row">
+          <h2>Selected work<span>.</span></h2>
+          <a href="https://github.com/robszzs"
+            >GitHub <i data-lucide="arrow-up-right"></i
+          ></a>
         </div>
-        <span class="loader-bar"><span></span></span>
-      </div>
-      <span class="loader-name">Jenwille Robias</span>
-    </div>
-  </div>
-</div>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<nav class="topnav" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top">Jenwille Robias</a>
-    <div class="navlinks">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a class="nav-resume" href="assets/files/resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    </div>
-  </div>
-</nav>
-
-<main id="main">
-
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-main">
-      <p class="eyebrow hero-in" style="--d:0">Web developer &amp; virtual assistant</p>
-      <h1 class="headline"><span class="line"><span class="hero-in" style="--d:1">Websites built.</span></span> <span class="line"><span class="hero-in" style="--d:2">Businesses supported.</span></span></h1>
-      <p class="lead hero-in" style="--d:3">I'm Jenwille, a freelancer based in Pasig City. I design and build websites, then keep running the work behind them: updates, admin, scheduling and inbox management. That leaves you free to run the business.</p>
-      <div class="cta-row hero-in" style="--d:4">
-        <a class="btn-primary" href="#work">See my work</a>
-        <a class="btn-secondary" href="#contact">Get in touch</a>
-      </div>
-    </div>
-    <aside class="status-panel hero-in" style="--d:5" aria-label="Quick facts">
-      <div class="status-row"><span class="dot" aria-hidden="true"></span> Available for new projects</div>
-      <dl>
-        <div><dt>Based in</dt><dd>Pasig City, PH · Remote</dd></div>
-        <div><dt>Builds with</dt><dd>HTML, CSS &amp; JavaScript · Python · WordPress · Wix</dd></div>
-        <div><dt>Studying</dt><dd>BS Information Technology, RTU</dd></div>
-        <div><dt>Response time</dt><dd>Within 24 hours</dd></div>
-      </dl>
-    </aside>
-  </div>
-</header>
-
-<section id="work" aria-labelledby="work-title">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <h2 id="work-title">Selected work</h2>
-      <p>Apps I've designed and shipped, plus samples of my admin work.</p>
-    </div>
-
-    <article class="case" data-reveal>
-      <a class="case-media" href="https://sidequest-five-delta.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <img src="assets/images/sidequest.jpg" alt="" width="600" height="376" loading="lazy">
-      </a>
-      <div class="case-body">
-        <p class="case-meta">Web app · Solo project</p>
-        <h3>Sidequest</h3>
-        <p>A personal game diary. It works like Letterboxd, but for video games. You log the games you're playing, track hours and status (playing, completed, backlog, dropped), then rate and review each one. I built it for myself, so I handled the whole thing: the concept, the UI design, the front end and the deployment.</p>
-        <ul class="stack" aria-label="Built with">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vercel serverless API</li>
-        </ul>
-        <p class="case-note">The database is paused for now, so live entries won't load.</p>
-        <div class="case-links">
-          <a href="https://sidequest-five-delta.vercel.app/" target="_blank" rel="noopener">Live site ↗</a>
-          <a href="https://github.com/robszzs/sidequest" target="_blank" rel="noopener">Source code ↗</a>
+        <div class="grid">
+          <article>
+            <a class="cover" href="https://sidequest-five-delta.vercel.app/"
+              ><img
+                src="/assets/images/sidequest.jpg"
+                alt="Open Sidequest game diary"
+            /></a>
+            <small>01 / Solo project · JavaScript</small>
+            <h3>
+              <a href="https://sidequest-five-delta.vercel.app/">Sidequest ↗</a>
+            </h3>
+            <p>
+              I designed and built a game diary to track hours, rate games and
+              write reviews. The database is paused, so entries won’t load.
+            </p>
+            <a href="https://github.com/robszzs/sidequest">View code ↗</a>
+          </article>
+          <article>
+            <a class="cover" href="https://balikgamit.site/"
+              ><img
+                src="/assets/images/balikgamit.png"
+                alt="Open the BalikGamit lost and found"
+            /></a>
+            <small>02 / Team project · RTU Pasig</small>
+            <h3><a href="https://balikgamit.site/">BalikGamit ↗</a></h3>
+            <p>
+              Our team built a lost and found for Rizal Technological
+              University. Students and staff can report, search for and claim
+              items using their university email.
+            </p>
+            <a href="https://github.com/Melloozzz/BalikGamit">View code ↗</a>
+          </article>
         </div>
-      </div>
-    </article>
-
-    <article class="case" data-reveal>
-      <a class="case-media" href="https://balikgamit.streamlit.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <img src="assets/images/balikgamit.jpg" alt="" width="600" height="251" loading="lazy">
-      </a>
-      <div class="case-body">
-        <p class="case-meta">Web app · Team project · Rizal Technological University</p>
-        <h3>BalikGamit</h3>
-        <p>RTU's online lost and found. Students and faculty sign in with their university email, then report lost or found items, search the listings and claim back what's theirs, all in one place.</p>
-        <!-- TODO: add one line about your role on the team, e.g. "I built the login flow and the item listing pages." -->
-        <ul class="stack" aria-label="Built with">
-          <li>Python</li><li>Streamlit</li><li>Database-backed auth</li>
-        </ul>
-        <div class="case-links">
-          <a href="https://balikgamit.streamlit.app/" target="_blank" rel="noopener">Live site ↗</a>
-          <a href="https://github.com/robszzs/BalikGamit" target="_blank" rel="noopener">Source code ↗</a>
+        <article class="sample">
+          <small>03 / Virtual assistance · Google Sheets</small>
+          <h3>Data entry & tracking</h3>
+          <p>
+            Explore my price tracker with change alerts, customer order log and
+            admin task list.
+          </p>
+          <a
+            href="https://docs.google.com/spreadsheets/d/1KCQgEt2VsW5xtti5cFBzLwRbOoqXuT94/edit?usp=sharing"
+            >Open spreadsheets ↗</a
+          >
+        </article>
+      </section>
+      <section id="services">
+        <h2>Services<span>.</span></h2>
+        <div class="grid">
+          <div>
+            <i data-lucide="code-xml"></i>
+            <h3>Web development</h3>
+            <p>
+              I build responsive landing pages, portfolios and business sites
+              with custom code, WordPress or Wix. I also handle site updates,
+              speed improvements and basic SEO.
+            </p>
+          </div>
+          <div>
+            <i data-lucide="calendar-check"></i>
+            <h3>Virtual assistance</h3>
+            <p>
+              I organize inboxes, manage calendars, schedule social posts and
+              follow up with customers. I also turn research and scattered
+              records into searchable spreadsheets.
+            </p>
+          </div>
         </div>
-      </div>
-    </article>
-
-    <article class="case" data-reveal>
-      <a class="case-media sheet-mock" href="https://docs.google.com/spreadsheets/d/1KCQgEt2VsW5xtti5cFBzLwRbOoqXuT94/edit?usp=sharing" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <div class="sheet">
-          <div class="sheet-row sheet-head" style="--r:0"><span>Item</span><span>Last</span><span>Now</span><span>Change</span></div>
-          <div class="sheet-row" style="--r:1"><span>Rice, 25kg</span><span>1,250</span><span>1,310</span><span class="up">▲ 4.8%</span></div>
-          <div class="sheet-row" style="--r:2"><span>Cooking oil</span><span>185</span><span>179</span><span class="down">▼ 3.2%</span></div>
-          <div class="sheet-row" style="--r:3"><span>Sugar, 1kg</span><span>92</span><span>92</span><span>—</span></div>
-          <div class="sheet-row" style="--r:4"><span>Eggs, tray</span><span>240</span><span>255</span><span class="up">▲ 6.3%</span></div>
-          <div class="sheet-row sheet-total" style="--r:5"><span>Total</span><span>1,767</span><span>1,836</span><span class="up">▲ 3.9%</span></div>
+      </section>
+      <section id="about" class="grid">
+        <img
+          loading="lazy"
+          src="/assets/images/photo.jpg"
+          alt="Jenwille Robias"
+        />
+        <div>
+          <h2>About me<span>.</span></h2>
+          <p>
+            I'm Jenwille John V. Robias, an IT student at Rizal Technological
+            University in Pasig City. I started building apps for myself before
+            taking on client work.
+          </p>
+          <p>
+            When we work together, we’ll start with a short call about your
+            goals and the tools you use. I can stay on after launch to keep the
+            site current and take recurring tasks off your plate.
+          </p>
+          <a href="/assets/files/resume.pdf">Read my résumé ↗</a>
         </div>
-      </a>
-      <div class="case-body">
-        <p class="case-meta">Virtual assistance · Work sample</p>
-        <h3>Data entry &amp; tracking</h3>
-        <p>A set of working spreadsheets that show how I organize information for a client. There's a price tracker with live formulas and change alerts, a customer order log with running totals and an admin task tracker with status columns.</p>
-        <ul class="stack" aria-label="Built with">
-          <li>Google Sheets</li><li>Formulas</li><li>Conditional formatting</li>
-        </ul>
-        <div class="case-links">
-          <a href="https://docs.google.com/spreadsheets/d/1KCQgEt2VsW5xtti5cFBzLwRbOoqXuT94/edit?usp=sharing" target="_blank" rel="noopener">Open in Google Sheets ↗</a>
-        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <h2>Let's work together.</h2>
+      <p>Tell me about your project. I reply within 24 hours.</p>
+      <div class="actions">
+        <a href="mailto:robiasjenwille@gmail.com">robiasjenwille@gmail.com</a
+        ><button id="copy">Copy email</button>
       </div>
-    </article>
-
-    <p class="more-work">More on <a href="https://github.com/robszzs" target="_blank" rel="noopener">GitHub ↗</a></p>
-  </div>
-</section>
-
-<section id="services" aria-labelledby="services-title">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <h2 id="services-title">What I do</h2>
-      <p>One person for the website and the work around it.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service" data-reveal>
-        <h3>Web development</h3>
-        <ul>
-          <li>Responsive websites on WordPress and Wix, or hand-coded</li>
-          <li>Landing pages, portfolios and small business sites</li>
-          <li>Site edits, content updates and ongoing maintenance</li>
-          <li>Basic SEO setup and page speed cleanup</li>
-        </ul>
+      <div class="row">
+        <a href="https://www.facebook.com/robzz04">Facebook ↗</a
+        ><a href="#top">Back to top ↑</a>
       </div>
-      <div class="service" data-reveal>
-        <h3>Virtual assistance</h3>
-        <ul>
-          <li>Inbox, calendar and scheduling management</li>
-          <li>Content updates and social media scheduling</li>
-          <li>Research, data entry and document organization</li>
-          <li>Customer support and follow-up messages</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="toolkit" data-reveal>
-      <h3 class="toolkit-title">Toolkit</h3>
-      <dl class="toolkit-grid">
-        <div><dt>Build</dt><dd>HTML · CSS · JavaScript · React · Python · Streamlit · MySQL</dd></div>
-        <div><dt>Platforms</dt><dd>WordPress · Wix · Vercel · Git &amp; GitHub</dd></div>
-        <div><dt>Design</dt><dd>Figma · UI mockups · basic branding &amp; layout</dd></div>
-        <div><dt>Admin</dt><dd>Google Sheets · Excel · Word · PowerPoint</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="process" aria-labelledby="process-title">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <h2 id="process-title">How I work</h2>
-    </div>
-    <ol>
-      <li data-reveal style="--d:0"><span class="num">01</span><div><h3>Discover</h3><p>A short call to learn your goals, the tools you already use and where the day-to-day work is piling up.</p></div></li>
-      <li data-reveal style="--d:1"><span class="num">02</span><div><h3>Build or organize</h3><p>I design and build the site, or I set up the systems and routines that keep things running.</p></div></li>
-      <li data-reveal style="--d:2"><span class="num">03</span><div><h3>Launch and support</h3><p>After launch I stay on for updates, admin and the ongoing tasks that keep it moving.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section id="about" aria-labelledby="about-title">
-  <div class="wrap about-grid" data-reveal>
-    <img class="about-photo" src="assets/images/photo.jpg" alt="Portrait of Jenwille John V. Robias" width="480" height="480" loading="lazy">
-    <div>
-      <h2 id="about-title">About me</h2>
-      <p>I'm a BS Information Technology student at Rizal Technological University in Pasig City, Philippines. Alongside my studies I took up web development and virtual assistant work. I started by building small sites and apps for myself, then moved on to client work.</p>
-      <p>I learn fast, I stay organized and I'm quick to pick up new tools. That's why I split my time between building things and keeping the day-to-day running smoothly for the people I work with.</p>
-      <ul class="facts">
-        <li>Academic Excellence Award, With Honors (Grades 11 &amp; 12)</li>
-        <li>RHS Research Club, 2022–2024</li>
-        <li>Senior high: TVL, Computer Systems Servicing</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- Testimonials: uncomment once you have real quotes (classmates, teammates, clients).
-<section id="testimonials" aria-labelledby="testimonials-title">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <h2 id="testimonials-title">Kind words</h2>
-    </div>
-    <div class="quotes">
-      <figure class="quote" data-reveal>
-        <blockquote>"Quote goes here."</blockquote>
-        <figcaption><strong>Name</strong> · Role, Company</figcaption>
-      </figure>
-      <figure class="quote" data-reveal style="--d:1">
-        <blockquote>"Quote goes here."</blockquote>
-        <figcaption><strong>Name</strong> · Role, Company</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
--->
-
-</main>
-
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <h2 data-reveal>Let's work together</h2>
-    <p>Got a site to build or a workload to hand off? Tell me about it. I reply within 24 hours.</p>
-
-    <form class="contact-form" data-reveal action="https://api.web3forms.com/submit" method="POST">
-      <!-- Get a free key at https://web3forms.com (enter robiasjenwille@gmail.com) and paste it here.
-           Until then, the form opens a pre-filled email instead. -->
-      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-      <input type="hidden" name="subject" value="New message from your portfolio">
-      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="field-row">
-        <label>Name<input type="text" name="name" autocomplete="name" required></label>
-        <label>Email<input type="email" name="email" autocomplete="email" required></label>
-      </div>
-      <label>What do you need help with?<textarea name="message" rows="5" required></textarea></label>
-      <button class="btn-primary" type="submit">Send message</button>
-    </form>
-
-    <p class="or-email" data-reveal>Or email me directly:</p>
-    <div class="contact-row" data-reveal>
-      <button class="contact-email" type="button" data-copy="robiasjenwille@gmail.com" aria-label="Copy email address robiasjenwille@gmail.com">robiasjenwille@gmail.com <span class="copy-hint" aria-hidden="true">Click to copy</span></button>
-    </div>
-    <div class="email-options" data-reveal>
-      <a class="btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=robiasjenwille@gmail.com" target="_blank" rel="noopener">Write in Gmail ↗</a>
-      <a class="btn-secondary" href="mailto:robiasjenwille@gmail.com">Open my mail app</a>
-    </div>
-    <div class="contact-links">
-      <a href="assets/files/resume.pdf" download="Jenwille_John_Robias_Resume.pdf">Download résumé (PDF)</a>
-      <a href="https://github.com/robszzs" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://www.facebook.com/robzz04" target="_blank" rel="noopener">Facebook ↗</a>
-    </div>
-    <div class="toast" role="status" aria-live="polite"></div>
-    <p class="fine">© <span id="year">2026</span> Jenwille John V. Robias</p>
-  </div>
-</footer>
-
-<script src="assets/js/main.js" defer></script>
-<!-- Vercel Web Analytics: turn it on in the Vercel dashboard (Project → Analytics) -->
-<script defer src="/_vercel/insights/script.js"></script>
-</body>
+    </footer>
+  </body>
 </html>

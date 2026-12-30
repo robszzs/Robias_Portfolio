@@ -1,0 +1,28 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio site for Jenwille John V. Robias, a freelance web developer and virtual assistant based in Pasig City, PH.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robszzs/Robias_Portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/robszzs/Robias_Portfolio/issues"
+  },
+  "homepage": "https://github.com/robszzs/Robias_Portfolio#readme",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "lucide": "^1.96.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

@@ -3,3 +3,4 @@ Thumbs.db
 .vscode/
 .vercel
 node_modules/
+dist/
