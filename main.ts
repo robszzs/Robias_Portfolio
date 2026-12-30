@@ -9,8 +9,6 @@ import {
   User,
   Mail,
   PawPrint,
-  MapPin,
-  Globe,
   ArrowDown,
   ArrowUpRight,
   Download,
@@ -26,8 +24,6 @@ createIcons({
     User,
     Mail,
     PawPrint,
-    MapPin,
-    Globe,
     ArrowDown,
     ArrowUpRight,
     Download,
@@ -63,18 +59,6 @@ copy.onclick = async () => {
   }
   setTimeout(() => (copy.textContent = "Copy email"), 3000);
 };
-
-const clock = document.querySelector("time")!;
-const localTime = new Intl.DateTimeFormat("en-US", {
-  timeZone: "Asia/Manila",
-  hour: "2-digit",
-  minute: "2-digit",
-});
-function updateClock() {
-  clock.textContent = localTime.format(new Date());
-}
-updateClock();
-setInterval(updateClock, 10000);
 
 const hint = document.querySelector(".hint")!;
 const dock = [...document.querySelectorAll<HTMLAnchorElement>("nav a")];

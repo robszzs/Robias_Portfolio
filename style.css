@@ -71,8 +71,7 @@ header {
 .brand,
 h1,
 h2,
-h3,
-time {
+h3 {
   font-family: "Space Grotesk Variable";
   letter-spacing: -0.045em;
   margin: 0;
@@ -223,31 +222,17 @@ p {
   display: block;
   width: 100%;
 }
-.location {
-  grid-column: span 4;
-  background: linear-gradient(115deg, #152a44, #1e4053);
-}
-.location .lucide-globe {
-  position: absolute;
-  width: 172px;
-  right: -36px;
-  bottom: -52px;
-  stroke-width: 0.55;
-  color: #8af3d17a;
-  transform: rotate(-24deg);
-}
-time {
-  display: block;
-  font-size: 31px;
-  margin-top: 10px;
-  font-weight: 600;
-}
 .tools {
-  grid-column: span 8;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 20px 28px;
 }
 .chips {
   flex-wrap: wrap;
-  margin-top: 14px;
   gap: 8px;
 }
 .chips span {
@@ -351,9 +336,7 @@ footer .row {
 }
 @media (max-width: 850px) {
   .profile,
-  .buddy,
-  .location,
-  .tools {
+  .buddy {
     grid-column: span 6;
   }
   .profile h2 {
@@ -389,7 +372,6 @@ footer .row {
     gap: 7px;
   }
   .profile,
-  .location,
   .tools,
   #services .grid > div,
   .sample,
