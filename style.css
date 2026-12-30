@@ -613,3 +613,17 @@ footer .row {
     transform: translate(-195px, -109px) rotate(25deg);
   }
 }
+#mute {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  color: #123b43;
+  font-size: 12px;
+  background: #ffffff59;
+  padding: 10px 14px;
+  border-radius: 30px;
+  z-index: 1;
+}
+#mute:hover {
+  background: #ffffffa3;
+}

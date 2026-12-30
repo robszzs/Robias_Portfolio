@@ -298,7 +298,29 @@
             <button data-act="drink" aria-label="Coffee — take a sip"></button>
             <button data-act="angry" aria-label="Tail — tease the cat"></button>
           </div>
-          <audio preload="none" loop src="/assets/buddy.mp3"></audio>
+          <audio preload="none" loop src="/assets/buddy.mp3"></audio
+          ><button id="mute" aria-pressed="false" aria-label="Mute cat sounds">
+            Sound on</button
+          ><audio
+            preload="auto"
+            data-effect="sleep"
+            src="/assets/sleep.mp3"
+          ></audio
+          ><audio
+            preload="auto"
+            data-effect="type"
+            src="/assets/type.mp3"
+          ></audio
+          ><audio
+            preload="auto"
+            data-effect="drink"
+            src="/assets/drink.mp3"
+          ></audio
+          ><audio
+            preload="auto"
+            data-effect="angry"
+            src="/assets/angry.mp3"
+          ></audio>
           <span class="hint" role="status"
             >Try the eyes, headphones, laptop, cup or tail</span
           >

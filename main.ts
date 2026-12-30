@@ -111,10 +111,33 @@ const prompts: Record<string, string> = {
   drink: "A little coffee break",
   angry: "Hey! Paws off my tail!",
 };
+const mute = document.querySelector<HTMLButtonElement>("#mute")!;
+const effects = [
+  ...document.querySelectorAll<HTMLAudioElement>("audio[data-effect]"),
+];
+mute.onclick = () => {
+  const muted = !track.muted;
+  for (const sound of [track, ...effects]) sound.muted = muted;
+  mute.setAttribute("aria-pressed", String(muted));
+  mute.textContent = muted ? "Sound off" : "Sound on";
+};
+function playEffect(action: string) {
+  for (const effect of effects) {
+    effect.pause();
+    if (effect.dataset.effect === action && !track.muted) {
+      effect.currentTime = 0;
+      effect.volume = 0.55;
+      effect.play().catch(() => {
+        /* Keep the animation usable if playback is blocked. */
+      });
+    }
+  }
+}
 const idle = hint.textContent;
 let timer = 0;
 function react(action: string) {
   clearTimeout(timer);
+  playEffect(action);
   if (action !== "music") track.pause();
   art.dataset.state = action;
   hint.textContent = prompts[action] ?? idle;
@@ -146,13 +169,16 @@ art.querySelectorAll("button").forEach((button) => {
     const action = button.dataset.act!;
     if (action === art.dataset.state) {
       if (button.hasAttribute("aria-pressed")) react("");
-      else
+      else {
+        react(action);
         art
           .getAnimations({ subtree: true })
           .forEach((a) => (a.currentTime = 0));
+      }
     } else react(action);
   };
 });
 document.addEventListener("visibilitychange", () => {
+  if (document.hidden) playEffect("");
   if (document.hidden && art.dataset.state === "music") react("");
 });
