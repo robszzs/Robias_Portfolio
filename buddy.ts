@@ -162,7 +162,12 @@ const replies: Reply[] = [
     "Meow! Ask about projects, services, skills or hiring Jenwille.",
   ],
 ];
-function ask(question: string) {
+const history: string[] = [];
+const controls = chat.querySelectorAll<HTMLButtonElement>(
+  "#suggest button, form button",
+);
+async function ask(question: string, local = false) {
+  if (chat.hasAttribute("aria-busy")) return;
   if (!question.trim()) return;
   const bubble = document.createElement("p");
   bubble.className = "mine";
@@ -171,9 +176,43 @@ function ask(question: string) {
   const match = replies.find(([pattern]) =>
     pattern.test(question.toLowerCase()),
   );
+  log.append(bubble, response);
+  input.value = "";
+  let answer = "";
+  if (!local && /^https?:$/.test(location.protocol)) {
+    chat.setAttribute("aria-busy", "true");
+    controls.forEach((b) => (b.disabled = true));
+    response.textContent = "Buddy is thinking…";
+    log.scrollTop = log.scrollHeight;
+    try {
+      const result = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ turns: [...history, question] }),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (result.ok) {
+        const data = await result.json();
+        if (typeof data.reply === "string") answer = data.reply.trim();
+      }
+    } catch {
+      /* The local FAQ remains available offline. */
+    } finally {
+      chat.removeAttribute("aria-busy");
+      controls.forEach((b) => (b.disabled = false));
+    }
+  }
   response.textContent =
+    answer ||
     match?.[1] ||
     "I don’t have that answer. Try asking about a project, or contact Jenwille directly.";
+  if (!local) {
+    history.push(question, response.textContent!);
+    history.splice(0, Math.max(0, history.length - 4));
+    const label = document.createElement("small");
+    label.textContent = answer ? "Groq AI" : "Local FAQ";
+    response.prepend(label);
+  }
   const target = match ? match[3] : "#contact";
   if (target) {
     const link = document.createElement("a");
@@ -191,9 +230,8 @@ function ask(question: string) {
     }
     response.append(link);
   }
-  log.append(bubble, response);
+
   log.scrollTop = log.scrollHeight;
-  input.value = "";
 }
 chat.querySelector("form")!.onsubmit = (e) => {
   e.preventDefault();
@@ -201,4 +239,4 @@ chat.querySelector("form")!.onsubmit = (e) => {
 };
 chat
   .querySelectorAll<HTMLButtonElement>("#suggest button")
-  .forEach((b) => (b.onclick = () => ask(b.textContent!)));
+  .forEach((b) => (b.onclick = () => ask(b.textContent!, true)));

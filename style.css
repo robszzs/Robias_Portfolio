@@ -803,3 +803,18 @@ dialog p a {
     right: 8px;
   }
 }
+#chat[aria-busy] .chat-head h3::after {
+  content: " 🐈‍⬛";
+  display: inline-block;
+  animation: bop 0.7s infinite;
+  transform-origin: center;
+}
+#chat button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+#log p small {
+  font-size: 11px;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
