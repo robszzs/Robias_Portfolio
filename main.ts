@@ -121,14 +121,33 @@ mute.onclick = () => {
   mute.setAttribute("aria-pressed", String(muted));
   mute.textContent = muted ? "Sound off" : "Sound on";
 };
+const snore = document.querySelector<HTMLAudioElement>(
+  'audio[data-effect="sleep"]',
+)!;
+function wake() {
+  if (art.dataset.state === "sleep") react("");
+}
+snore.addEventListener("ended", wake);
 function playEffect(action: string) {
   for (const effect of effects) {
     effect.pause();
-    if (effect.dataset.effect === action && !track.muted) {
+    if (
+      effect.dataset.effect === action &&
+      (!track.muted || effect === snore)
+    ) {
       effect.currentTime = 0;
       effect.volume = 0.55;
-      effect.play().catch(() => {
-        /* Keep the animation usable if playback is blocked. */
+      effect.play().catch((error) => {
+        if (
+          effect === snore &&
+          error.name !== "AbortError" &&
+          art.dataset.state === "sleep"
+        ) {
+          timer = window.setTimeout(
+            wake,
+            Number.isFinite(snore.duration) ? snore.duration * 1000 : 3000,
+          );
+        }
       });
     }
   }
@@ -179,6 +198,9 @@ art.querySelectorAll("button").forEach((button) => {
   };
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) playEffect("");
+  if (document.hidden) {
+    wake();
+    playEffect("");
+  }
   if (document.hidden && art.dataset.state === "music") react("");
 });
