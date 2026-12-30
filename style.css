@@ -883,22 +883,8 @@ dialog p a {
   flex: none;
 }
 @media (min-width: 960px) {
-  body:has(#chat[open]) {
-    width: min(calc(100% - 440px), 1100px);
-    margin-left: max(30px, calc((100% - 1490px) / 2));
-  }
-  body:has(#chat[open]) nav {
-    left: calc(50% - 190px);
-  }
   #chat {
-    bottom: 24px;
-    height: min(620px, 90dvh);
-    max-height: 94dvh;
-  }
-}
-@media (max-width: 959px) {
-  body:has(#chat[open]) {
-    padding-bottom: calc(min(550px, 65dvh) + 132px);
+    height: min(620px, 75dvh);
   }
 }
 @media (max-width: 850px) {
@@ -915,9 +901,6 @@ dialog p a {
     height: min(370px, 46dvh);
     padding: 12px;
     border-radius: 18px;
-  }
-  body:has(#chat[open]) {
-    padding-bottom: calc(min(370px, 46dvh) + 114px);
   }
   #chat .chat-head h3 {
     font-size: 19px;
@@ -948,22 +931,5 @@ dialog p a {
 @media (min-width: 960px) and (max-width: 1149px) {
   #chat {
     width: 320px;
-  }
-  body:has(#chat[open]) {
-    width: calc(100% - 380px);
-    margin-left: 20px;
-  }
-  body:has(#chat[open]) nav {
-    left: calc(50% - 170px);
-  }
-  body:has(#chat[open]) .board {
-    display: flex;
-    flex-direction: column;
-  }
-  body:has(#chat[open]) .art {
-    max-width: 340px;
-  }
-  body:has(#chat[open]) .profile h2 {
-    font-size: 40px;
   }
 }
