@@ -69,10 +69,43 @@ export function updateMood(art: HTMLElement, action: string) {
   render();
 }
 badges.onclick = () => awards.showModal();
-document.querySelector<HTMLButtonElement>("#ask")!.onclick = () => {
-  chat.showModal();
-  input.focus();
+const askButton = document.querySelector<HTMLButtonElement>("#ask")!;
+const mini = document.querySelector<HTMLButtonElement>("#mini-buddy")!;
+const artwork = document.querySelector<HTMLElement>(".art")!;
+function syncLauncher() {
+  mini.hidden = chat.open || artwork.getBoundingClientRect().bottom > 0;
+  askButton.setAttribute("aria-expanded", String(chat.open));
+}
+new IntersectionObserver(syncLauncher).observe(artwork);
+window.addEventListener("resize", syncLauncher);
+syncLauncher();
+function toggleChat() {
+  if (chat.open) {
+    chat.close();
+    return;
+  }
+  chat.show();
+  syncLauncher();
+  log.scrollTop = log.scrollHeight;
+  if (matchMedia("(pointer:fine)").matches)
+    input.focus({ preventScroll: true });
+}
+askButton.onclick = mini.onclick = toggleChat;
+chat.onclose = () => {
+  syncLauncher();
+  if (
+    document.activeElement === document.body ||
+    chat.contains(document.activeElement)
+  ) {
+    (mini.hidden ? askButton : mini).focus({ preventScroll: true });
+  }
 };
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && chat.open && !awards.open) {
+    event.preventDefault();
+    chat.close();
+  }
+});
 for (const dialog of [chat, awards])
   dialog.querySelector("button")!.onclick = () => dialog.close();
 type Reply = [RegExp, string, string?, string?];
@@ -219,7 +252,6 @@ async function ask(question: string, local = false) {
     link.textContent = (match?.[2] || "Contact Jenwille") + " ↗";
     if (target.startsWith("#") && !target.includes(" ")) {
       link.href = target;
-      link.onclick = () => chat.close();
     } else {
       link.href = document.querySelector<HTMLAnchorElement>(target)!.href;
       if (target === "[download]") link.download = "Jenwille-Robias.pdf";

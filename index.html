@@ -175,7 +175,7 @@
                   fill="currentColor"
                 />
               </g>
-              <g class="head">
+              <g class="head" id="buddy-face">
                 <path
                   d="M147 388Q117 317 172 271Q135 247 150 174L163 65Q165 43 184 56L247 105Q283 98 308 107L367 62Q383 50 384 73L393 200Q405 250 359 280Q402 313 385 390Z"
                   fill="currentColor"
@@ -348,7 +348,13 @@
           <audio data-effect="pet" src="/assets/pet.mp3"></audio
           ><audio data-effect="sneeze" src="/assets/sneeze.mp3"></audio>
           <div class="buddy-actions">
-            <button id="ask" aria-haspopup="dialog">Chat with Buddy ↗</button
+            <button
+              id="ask"
+              aria-controls="chat"
+              aria-expanded="false"
+              aria-haspopup="dialog"
+            >
+              Chat with Buddy ↗</button
             ><button
               id="badges"
               aria-label="Show achievements"
@@ -471,10 +477,30 @@
         ><a href="#top">Back to top ↑</a>
       </div>
     </footer>
+    <button
+      id="mini-buddy"
+      hidden
+      aria-label="Chat with Desk Buddy"
+      title="Chat with Buddy"
+      aria-controls="chat"
+      aria-haspopup="dialog"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="75 -15 395 395"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <use href="#buddy-face" />
+      </svg>
+    </button>
     <dialog id="chat" aria-labelledby="chat-title">
       <div class="chat-head">
         <h3 id="chat-title">Desk Buddy</h3>
-        <button aria-label="Close chat">×</button>
+        <button aria-label="Minimize chat" title="Minimize chat">−</button>
       </div>
       <small
         >Typed questions and recent chat may go to Groq AI. Avoid private

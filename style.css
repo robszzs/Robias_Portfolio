@@ -818,3 +818,152 @@ dialog p a {
   margin-bottom: 4px;
   font-weight: 700;
 }
+#mini-buddy {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 4;
+  background: #a1ead8;
+  color: #101927;
+  box-shadow: 0 6px 24px #0006;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--paper);
+  transition: transform 0.2s;
+}
+#mini-buddy:hover {
+  transform: translateY(-4px);
+}
+#mini-buddy svg {
+  display: block;
+  width: 100%;
+}
+#chat {
+  position: fixed;
+  inset: auto 18px 102px auto;
+  margin: 0;
+  width: 360px;
+  height: min(550px, 65dvh);
+  padding: 16px;
+  z-index: 5;
+  box-shadow: 0 16px 45px #0006;
+  max-height: calc(100dvh - 115px);
+}
+#chat[open] {
+  display: flex;
+  flex-direction: column;
+}
+#chat .chat-head h3 {
+  margin: 0;
+}
+#chat > small {
+  font-size: 12px;
+  line-height: 1.4;
+}
+#chat #log {
+  flex: 1;
+  min-height: 72px;
+  overscroll-behavior: contain;
+  margin: 8px 0;
+}
+#chat #suggest {
+  flex-wrap: nowrap;
+  overflow: auto;
+  flex: none;
+  margin-bottom: 9px;
+  gap: 5px;
+}
+#chat #suggest button {
+  white-space: nowrap;
+  padding: 7px 9px;
+}
+#chat form {
+  flex: none;
+}
+@media (min-width: 960px) {
+  body:has(#chat[open]) {
+    width: min(calc(100% - 440px), 1100px);
+    margin-left: max(30px, calc((100% - 1490px) / 2));
+  }
+  body:has(#chat[open]) nav {
+    left: calc(50% - 190px);
+  }
+  #chat {
+    bottom: 24px;
+    height: min(620px, 90dvh);
+    max-height: 94dvh;
+  }
+}
+@media (max-width: 959px) {
+  body:has(#chat[open]) {
+    padding-bottom: calc(min(550px, 65dvh) + 132px);
+  }
+}
+@media (max-width: 850px) {
+  #mini-buddy {
+    bottom: 92px;
+    right: 14px;
+    width: 54px;
+    height: 54px;
+  }
+  #chat {
+    right: 3%;
+    bottom: 88px;
+    width: min(94%, 380px);
+    height: min(370px, 46dvh);
+    padding: 12px;
+    border-radius: 18px;
+  }
+  body:has(#chat[open]) {
+    padding-bottom: calc(min(370px, 46dvh) + 114px);
+  }
+  #chat .chat-head h3 {
+    font-size: 19px;
+  }
+  #chat > small {
+    font-size: 11px;
+  }
+  #chat input {
+    padding: 9px;
+  }
+}
+@media (max-height: 600px) {
+  #chat {
+    height: 56dvh;
+    max-height: 56dvh;
+    padding: 8px 12px;
+  }
+  #chat #suggest {
+    display: none;
+  }
+  #chat .chat-head button {
+    font-size: 20px;
+  }
+  #chat #log {
+    min-height: 48px;
+  }
+}
+@media (min-width: 960px) and (max-width: 1149px) {
+  #chat {
+    width: 320px;
+  }
+  body:has(#chat[open]) {
+    width: calc(100% - 380px);
+    margin-left: 20px;
+  }
+  body:has(#chat[open]) nav {
+    left: calc(50% - 170px);
+  }
+  body:has(#chat[open]) .board {
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(#chat[open]) .art {
+    max-width: 340px;
+  }
+  body:has(#chat[open]) .profile h2 {
+    font-size: 40px;
+  }
+}
