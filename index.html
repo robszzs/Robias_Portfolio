@@ -135,13 +135,8 @@
           </div>
         </div>
         <div class="buddy tile">
-          <small><i data-lucide="paw-print"></i> Desk buddy</small
-          ><button
-            class="art"
-            title="Click to let the cat nap or wake up"
-            aria-label="Switch the cat between work and sleep"
-            aria-pressed="false"
-          >
+          <small><i data-lucide="paw-print"></i> Desk buddy</small>
+          <div class="art" role="group" aria-label="Play with the cat">
             <svg
               viewBox="0 0 560 470"
               stroke="currentColor"
@@ -171,60 +166,71 @@
                 d="M35 402H532M98 419h57m226 0h95M184 419h8"
                 stroke-width="4"
               />
-              <path
-                d="M159 380C52 395 115 300 61 306C16 312 45 417 160 399"
-                fill="currentColor"
-              />
-              <path
-                d="M147 388Q117 317 172 271Q135 247 150 174L163 65Q165 43 184 56L247 105Q283 98 308 107L367 62Q383 50 384 73L393 200Q405 250 359 280Q402 313 385 390Z"
-                fill="currentColor"
-              />
-              <path
-                d="M179 120L181 82L212 107M342 110L369 86L368 130"
-                fill="var(--paper)"
-              />
-              <g stroke="var(--blue)" stroke-width="14">
-                <path d="M142 192C120 15 395 -18 399 187" />
-              </g>
-              <g fill="var(--blue)">
-                <rect
-                  x="123"
-                  y="164"
-                  width="49"
-                  height="88"
-                  rx="23"
-                  transform="rotate(-9 148 208)"
-                />
-                <rect
-                  x="372"
-                  y="160"
-                  width="48"
-                  height="87"
-                  rx="22"
-                  transform="rotate(9 396 202)"
+              <g class="tail">
+                <path
+                  d="M159 380C52 395 115 300 61 306C16 312 45 417 160 399"
+                  fill="currentColor"
                 />
               </g>
-              <path
-                stroke="white"
-                stroke-width="3"
-                d="M137 184q-5 11 0 29m270 -34q4 10 0 25"
-              />
-              <g class="eyes" fill="white" stroke="none">
-                <ellipse cx="237" cy="187" rx="26" ry="34" />
-                <ellipse cx="322" cy="187" rx="26" ry="34" />
-                <g id="gaze" fill="currentColor">
-                  <ellipse cx="241" cy="193" rx="12" ry="21" />
-                  <ellipse cx="326" cy="193" rx="12" ry="21" />
+              <g class="head">
+                <path
+                  d="M147 388Q117 317 172 271Q135 247 150 174L163 65Q165 43 184 56L247 105Q283 98 308 107L367 62Q383 50 384 73L393 200Q405 250 359 280Q402 313 385 390Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M179 120L181 82L212 107M342 110L369 86L368 130"
+                  fill="var(--paper)"
+                />
+                <g stroke="var(--blue)" stroke-width="14">
+                  <path d="M142 192C120 15 395 -18 399 187" />
+                </g>
+                <g fill="var(--blue)">
+                  <rect
+                    x="123"
+                    y="164"
+                    width="49"
+                    height="88"
+                    rx="23"
+                    transform="rotate(-9 148 208)"
+                  />
+                  <rect
+                    x="372"
+                    y="160"
+                    width="48"
+                    height="87"
+                    rx="22"
+                    transform="rotate(9 396 202)"
+                  />
+                </g>
+                <path
+                  stroke="white"
+                  stroke-width="3"
+                  d="M137 184q-5 11 0 29m270 -34q4 10 0 25"
+                />
+                <g class="eyes" fill="white" stroke="none">
+                  <ellipse cx="237" cy="187" rx="26" ry="34" />
+                  <ellipse cx="322" cy="187" rx="26" ry="34" />
+                  <g id="gaze" fill="currentColor">
+                    <ellipse cx="241" cy="193" rx="12" ry="21" />
+                    <ellipse cx="326" cy="193" rx="12" ry="21" />
+                  </g>
+                </g>
+                <g stroke="white" stroke-width="4">
+                  <path class="sleep" d="M214 191q22 20 44 0m42 0q22 20 44 0" />
+                  <path
+                    d="M261 232q9 11 19 -4q9 14 19 3M276 222h8l-4 5zM185 218l25 6m-22 13 23 -4m140 -13 14 -5m-15 15 15 4"
+                  />
+                </g>
+                <g class="anger" stroke="#ff674b" stroke-width="9">
+                  <path
+                    d="M210 162l53 25m35 0 52 -25M423 42q0 23 -23 23m43 -23q0 23 23 23m-66 17q23 0 23 23m43 -23q-23 0 -23 23"
+                  />
                 </g>
               </g>
-              <g stroke="white" stroke-width="4">
-                <path class="sleep" d="M214 191q22 20 44 0m42 0q22 20 44 0" />
-                <path
-                  d="M261 232q9 11 19 -4q9 14 19 3M276 222h8l-4 5zM185 218l25 6m-22 13 23 -4m140 -13 14 -5m-15 15 15 4"
-                />
+              <g class="paw">
+                <path d="M130 388q-3 -41 44 -42q40 0 43 43" fill="white" />
+                <path d="M151 382l3 -12m15 13 4 -13" stroke-width="3" />
               </g>
-              <path d="M130 388q-3 -41 44 -42q40 0 43 43" fill="white" />
-              <path d="M151 382l3 -12m15 13 4 -13" stroke-width="3" />
               <path
                 d="M198 383L222 269Q223 259 234 259H449Q461 259 458 272L434 384Z"
                 fill="#b2ccea"
@@ -243,23 +249,59 @@
                 stroke="var(--blue)"
                 stroke-width="8"
               />
-              <path d="M509 351q35 -7 24 17q-6 9 -23 9" />
-              <path
-                fill="var(--blue)"
-                d="M466 338H517L513 390Q512 401 491 401Q470 401 469 390Z"
-              />
-              <path
-                class="steam"
-                d="M483 322c-15 -14 15 -20 0 -34m17 33q-7 -7 2 -18"
-                stroke-width="4"
-              />
-              <path
-                stroke="white"
-                d="M482 364q2 -10 10 -3q9 -7 9 3q0 5 -9 12z"
-                fill="white"
-              />
-            </svg></button
-          ><span class="hint">Tap for a catnap</span>
+              <g class="clicks" stroke="white" stroke-width="7">
+                <path d="M130 342l-17 -9m36 -2 -7 -18m27 17 10 -16" />
+              </g>
+              <g class="cup">
+                <g class="grip">
+                  <path d="M531 380l-69 59" stroke-width="31" />
+                  <ellipse cx="524" cy="372" rx="20" ry="22" fill="white" />
+                </g>
+                <path d="M509 351q35 -7 24 17q-6 9 -23 9" />
+                <path
+                  fill="var(--blue)"
+                  d="M466 338H517L513 390Q512 401 491 401Q470 401 469 390Z"
+                />
+                <path
+                  class="steam"
+                  d="M483 322c-15 -14 15 -20 0 -34m17 33q-7 -7 2 -18"
+                  stroke-width="4"
+                />
+                <path
+                  stroke="white"
+                  d="M482 364q2 -10 10 -3q9 -7 9 3q0 5 -9 12z"
+                  fill="white"
+                />
+              </g>
+              <g stroke="none" fill="#164b52" font-size="46" font-weight="bold">
+                <text class="zzz" x="416" y="74">Zzz</text>
+                <g class="notes">
+                  <text x="65" y="126">♫</text>
+                  <text x="452" y="160">♪</text>
+                </g>
+              </g>
+            </svg>
+            <button
+              data-act="sleep"
+              aria-label="Eyes — sleep or wake"
+              aria-pressed="false"
+            ></button>
+            <button
+              data-act="music"
+              aria-label="Headphones — play or pause music"
+              aria-pressed="false"
+            ></button>
+            <button
+              data-act="type"
+              aria-label="Laptop — click the trackpad"
+            ></button>
+            <button data-act="drink" aria-label="Coffee — take a sip"></button>
+            <button data-act="angry" aria-label="Tail — tease the cat"></button>
+          </div>
+          <audio preload="none" loop src="/assets/buddy.mp3"></audio>
+          <span class="hint" role="status"
+            >Try the eyes, headphones, laptop, cup or tail</span
+          >
         </div>
         <div class="location tile">
           <small><i data-lucide="map-pin"></i> Pasig City, PH</small

@@ -35,7 +35,7 @@ createIcons({
     CalendarCheck,
   },
 });
-const art = document.querySelector<HTMLButtonElement>(".art")!;
+const art = document.querySelector<HTMLDivElement>(".art")!;
 const gaze = document.querySelector<SVGGElement>("#gaze")!;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 window.addEventListener("pointermove", ({ clientX, clientY }) => {
@@ -50,11 +50,6 @@ window.addEventListener("pointermove", ({ clientX, clientY }) => {
     `translate(${7 * Math.cos(angle) - 4} ${8 * Math.sin(angle) - 5})`,
   );
 });
-art.onclick = () =>
-  art.setAttribute(
-    "aria-pressed",
-    String(art.getAttribute("aria-pressed") !== "true"),
-  );
 const copy = document.querySelector<HTMLButtonElement>("#copy")!;
 copy.setAttribute("aria-live", "polite");
 copy.onclick = async () => {
@@ -82,10 +77,6 @@ updateClock();
 setInterval(updateClock, 10000);
 
 const hint = document.querySelector(".hint")!;
-art.addEventListener("click", () => {
-  const asleep = art.getAttribute("aria-pressed") === "true";
-  hint.textContent = asleep ? "Zzz… tap to wake" : "Tap for a catnap";
-});
 const dock = [...document.querySelectorAll<HTMLAnchorElement>("nav a")];
 const sections = dock.map((a) => document.querySelector<HTMLElement>(a.hash)!);
 function followScroll() {
@@ -111,3 +102,57 @@ window.addEventListener("scroll", followScroll, { passive: true });
 window.addEventListener("resize", followScroll);
 window.addEventListener("hashchange", followScroll);
 followScroll();
+const track = document.querySelector("audio")!;
+track.volume = 0.35;
+const prompts: Record<string, string> = {
+  sleep: "Zzz… tap the eyes to wake",
+  music: "Now playing • tap headphones to pause",
+  type: "Click, click… shipped!",
+  drink: "A little coffee break",
+  angry: "Hey! Paws off my tail!",
+};
+const idle = hint.textContent;
+let timer = 0;
+function react(action: string) {
+  clearTimeout(timer);
+  if (action !== "music") track.pause();
+  art.dataset.state = action;
+  hint.textContent = prompts[action] ?? idle;
+  art
+    .querySelectorAll("button[aria-pressed]")
+    .forEach((b) =>
+      b.setAttribute(
+        "aria-pressed",
+        String(b.getAttribute("data-act") === action),
+      ),
+    );
+  if (action === "music") {
+    track.play().catch(() => {
+      if (art.dataset.state === "music") {
+        react("");
+        hint.textContent = "Audio unavailable. Tap headphones to retry.";
+      }
+    });
+  } else if (action && action !== "sleep") {
+    timer = window.setTimeout(
+      () => react(""),
+      action === "drink" ? 2200 : 1450,
+    );
+  }
+}
+art.querySelectorAll("button").forEach((button) => {
+  button.title = button.getAttribute("aria-label")!;
+  button.onclick = () => {
+    const action = button.dataset.act!;
+    if (action === art.dataset.state) {
+      if (button.hasAttribute("aria-pressed")) react("");
+      else
+        art
+          .getAnimations({ subtree: true })
+          .forEach((a) => (a.currentTime = 0));
+    } else react(action);
+  };
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && art.dataset.state === "music") react("");
+});

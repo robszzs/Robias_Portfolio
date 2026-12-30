@@ -457,10 +457,10 @@ footer .row {
   }
 }
 .sleep,
-[aria-pressed="true"] .eyes {
+[data-state="sleep"] .eyes {
   display: none;
 }
-[aria-pressed="true"] .sleep {
+[data-state="sleep"] .sleep {
   display: block;
 }
 .steam {
@@ -479,5 +479,137 @@ footer .row {
   * {
     transition: none !important;
     animation: none !important;
+  }
+}
+.art {
+  position: relative;
+}
+.art button {
+  position: absolute;
+  touch-action: manipulation;
+  border-radius: 24%;
+}
+.art button:focus-visible {
+  background: #ffffff20;
+  outline: 2px dashed #196858;
+}
+[data-act="sleep"] {
+  inset: 29% 34% 49%;
+}
+[data-act="music"] {
+  inset: 4% 19% 44%;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    76% 100%,
+    76% 45%,
+    24% 45%,
+    24% 100%,
+    0 100%
+  );
+}
+[data-act="music"]:focus-visible {
+  background: #fff6;
+}
+[data-act="type"] {
+  inset: 55% 20% 14% 26%;
+}
+[data-act="drink"] {
+  inset: 60% 0 10% 80%;
+}
+[data-act="angry"] {
+  inset: 60% 74% 10% 1%;
+}
+.hint {
+  font-size: clamp(10px, 2.8vw, 12px);
+  text-align: center;
+  pointer-events: none;
+}
+.anger,
+.notes,
+.zzz,
+.clicks,
+.grip {
+  display: none;
+}
+[data-state="sleep"] .zzz,
+[data-state="music"] .notes,
+[data-state="angry"] .anger,
+[data-state="type"] .clicks,
+[data-state="drink"] .grip {
+  display: block;
+}
+.head {
+  transform-origin: 270px 278px;
+}
+[data-state="music"] .head {
+  animation: bop 0.5s ease-in-out infinite;
+}
+[data-state="music"] .notes,
+[data-state="sleep"] .zzz {
+  animation: rise 1.5s infinite;
+}
+[data-state="angry"] .tail {
+  transform-origin: 145px 390px;
+  animation: lash 0.25s 5;
+}
+[data-state="angry"] .head {
+  animation: shake 0.16s 7;
+}
+[data-state="type"] .paw {
+  animation: tap 0.32s 4;
+}
+[data-state="type"] .clicks {
+  animation: rise 0.32s 4;
+}
+[data-state="drink"] .cup {
+  transform-origin: 490px 340px;
+  animation: sip 2.15s both;
+}
+[data-state="drink"] .steam {
+  visibility: hidden;
+}
+[data-state="drink"] .grip path {
+  stroke-dasharray: 38 100;
+}
+@keyframes bop {
+  50% {
+    transform: translateY(7px) rotate(-4deg);
+  }
+}
+@keyframes lash {
+  50% {
+    transform: rotate(34deg);
+  }
+}
+@keyframes shake {
+  50% {
+    transform: translateX(6px);
+  }
+}
+@keyframes tap {
+  40% {
+    transform: translate(6px, -21px);
+  }
+  70% {
+    transform: translate(6px, 7px);
+  }
+}
+@keyframes sip {
+  25% {
+    transform: translate(-78px, -117px);
+  }
+  42%,
+  72% {
+    transform: translate(-195px, -109px) rotate(25deg);
+  }
+  85% {
+    transform: translate(-78px, -117px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-state="drink"] .cup {
+    transform: translate(-195px, -109px) rotate(25deg);
   }
 }
