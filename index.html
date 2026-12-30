@@ -14,7 +14,7 @@
       content="Jenwille John V. Robias, a freelance web developer and virtual assistant in Pasig City, PH. He builds websites and handles the admin work that keeps a business running."
     />
     <meta name="author" content="Jenwille John V. Robias" />
-    <meta name="theme-color" content="#304ffe" />
+    <meta name="theme-color" content="#18151e" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
@@ -24,13 +24,16 @@
       property="og:description"
       content="Websites built. Businesses supported. Freelance web development and virtual assistance, remote from Pasig City, PH."
     />
-    <meta property="og:url" content="https://robias-porfolio.vercel.app/" />
-    <link rel="canonical" href="https://robias-porfolio.vercel.app/" />
+    <meta
+      property="og:url"
+      content="https://robias-portfolio-one.vercel.app/"
+    />
+    <link rel="canonical" href="https://robias-portfolio-one.vercel.app/" />
     <meta property="og:site_name" content="Jenwille Robias" />
     <meta property="og:locale" content="en_PH" />
     <meta
       property="og:image"
-      content="https://robias-porfolio.vercel.app/assets/images/og-image.jpg"
+      content="https://robias-portfolio-one.vercel.app/assets/images/og-image.jpg"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -49,7 +52,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://robias-porfolio.vercel.app/assets/images/og-image.jpg"
+      content="https://robias-portfolio-one.vercel.app/assets/images/og-image.jpg"
     />
     <script type="application/ld+json">
       {
@@ -57,8 +60,8 @@
         "@type": "Person",
         "name": "Jenwille John V. Robias",
         "jobTitle": "Web Developer & Virtual Assistant",
-        "url": "https://robias-porfolio.vercel.app/",
-        "image": "https://robias-porfolio.vercel.app/assets/images/photo.jpg",
+        "url": "https://robias-portfolio-one.vercel.app/",
+        "image": "https://robias-portfolio-one.vercel.app/assets/images/photo.jpg",
         "email": "mailto:robiasjenwille@gmail.com",
         "address": {
           "@type": "PostalAddress",
@@ -93,7 +96,9 @@
   </head>
   <body id="top">
     <header>
-      <a class="brand" href="#top"><b>✳︎</b> Jenwille Robias</a>
+      <a class="brand" href="#top"
+        ><b>JR<span>✦</span></b></a
+      >
       <nav>
         <a href="#work">Work</a><a href="#services">Services</a
         ><a href="#about">About</a>
@@ -105,144 +110,155 @@
     <main>
       <section class="hero">
         <div>
-          <small><span class="dot"></span> Available for freelance work</small>
-          <h1>Jenwille<br />Robias<span>.</span></h1>
-          <strong>Web Developer <em>&amp;</em> Virtual Assistant</strong>
-          <p>
-            I build websites and handle the daily admin that keeps small
-            businesses running. Based in Pasig City, Philippines.
+          <small><span class="dot"></span>Available for freelance work</small>
+          <h1>Jenwille<br /><span>Robias</span></h1>
+          <div class="roles" role="group" aria-label="Explore my services">
+            <button aria-pressed="true">Web Developer</button
+            ><button aria-pressed="false">Virtual Assistant</button>
+          </div>
+          <p id="intro" aria-live="polite">
+            I design and build websites for small businesses, from the first
+            sketch to the last mobile detail.
           </p>
           <div class="actions">
             <a class="pill blue" href="#work"
-              >View my work <i data-lucide="arrow-down"></i></a
+              >View projects <i data-lucide="arrow-down"></i></a
             ><a href="/assets/files/resume.pdf" download
               >Résumé <i data-lucide="download"></i
             ></a>
           </div>
         </div>
-        <button
-          class="art"
-          aria-label="Switch the cat between work and sleep"
-          aria-pressed="false"
-        >
-          <svg
-            viewBox="0 0 560 470"
-            stroke="currentColor"
-            stroke-width="5"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-            fill="none"
-            aria-hidden="true"
+        <div class="scene">
+          <div class="window">
+            <div class="moon"></div>
+            <div class="skyline"></div>
+          </div>
+          <div class="time">Pasig City, PH <time></time></div>
+          <button
+            class="art"
+            title="Click to let the cat nap or wake up"
+            aria-label="Switch the cat between work and sleep"
+            aria-pressed="false"
           >
-            <defs>
+            <svg
+              viewBox="0 0 560 470"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <path
+                  id="star"
+                  d="M0 -21Q3 -3 17 0Q3 3 0 21Q-3 3 -17 0Q-3 -3 0 -21"
+                  fill="var(--blue)"
+                  stroke="none"
+                />
+              </defs>
+              <use href="#star" x="76" y="179" />
+              <use href="#star" x="475" y="207" />
+              <use href="#star" x="142" y="62" />
               <path
-                id="star"
-                d="M0 -21Q3 -3 17 0Q3 3 0 21Q-3 3 -17 0Q-3 -3 0 -21"
-                fill="var(--blue)"
-                stroke="none"
+                d="M394 86l13 -28m6 42 27 -20m-16 39 23 -3M103 266l-16 -8m24 -7 -8 -14"
+                stroke="var(--blue)"
+                stroke-width="7"
               />
-            </defs>
-            <use href="#star" x="76" y="179" />
-            <use href="#star" x="475" y="207" />
-            <use href="#star" x="142" y="62" />
-            <path
-              d="M394 86l13 -28m6 42 27 -20m-16 39 23 -3M103 266l-16 -8m24 -7 -8 -14"
-              stroke="var(--blue)"
-              stroke-width="7"
-            />
-            <path
-              d="M35 402H532M98 419h57m226 0h95M184 419h8"
-              stroke-width="4"
-            />
-            <path
-              d="M159 380C52 395 115 300 61 306C16 312 45 417 160 399"
-              fill="currentColor"
-            />
-            <path
-              d="M147 388Q117 317 172 271Q135 247 150 174L163 65Q165 43 184 56L247 105Q283 98 308 107L367 62Q383 50 384 73L393 200Q405 250 359 280Q402 313 385 390Z"
-              fill="currentColor"
-            />
-            <path
-              d="M179 120L181 82L212 107M342 110L369 86L368 130"
-              fill="var(--paper)"
-            />
-            <g stroke="var(--blue)" stroke-width="14">
-              <path d="M142 192C120 15 395 -18 399 187" />
-            </g>
-            <g fill="var(--blue)">
-              <rect
-                x="123"
-                y="164"
-                width="49"
-                height="88"
-                rx="23"
-                transform="rotate(-9 148 208)"
+              <path
+                d="M35 402H532M98 419h57m226 0h95M184 419h8"
+                stroke-width="4"
               />
-              <rect
-                x="372"
-                y="160"
-                width="48"
-                height="87"
-                rx="22"
-                transform="rotate(9 396 202)"
+              <path
+                d="M159 380C52 395 115 300 61 306C16 312 45 417 160 399"
+                fill="currentColor"
               />
-            </g>
-            <path
-              stroke="white"
-              stroke-width="3"
-              d="M137 184q-5 11 0 29m270 -34q4 10 0 25"
-            />
-            <g class="eyes" fill="white" stroke="none">
-              <ellipse cx="237" cy="187" rx="26" ry="34" />
-              <ellipse cx="322" cy="187" rx="26" ry="34" />
-              <g id="gaze" fill="currentColor">
-                <ellipse cx="241" cy="193" rx="12" ry="21" />
-                <ellipse cx="326" cy="193" rx="12" ry="21" />
+              <path
+                d="M147 388Q117 317 172 271Q135 247 150 174L163 65Q165 43 184 56L247 105Q283 98 308 107L367 62Q383 50 384 73L393 200Q405 250 359 280Q402 313 385 390Z"
+                fill="currentColor"
+              />
+              <path
+                d="M179 120L181 82L212 107M342 110L369 86L368 130"
+                fill="var(--paper)"
+              />
+              <g stroke="var(--blue)" stroke-width="14">
+                <path d="M142 192C120 15 395 -18 399 187" />
               </g>
-            </g>
-            <g stroke="white" stroke-width="4">
-              <path class="sleep" d="M214 191q22 20 44 0m42 0q22 20 44 0" />
+              <g fill="var(--blue)">
+                <rect
+                  x="123"
+                  y="164"
+                  width="49"
+                  height="88"
+                  rx="23"
+                  transform="rotate(-9 148 208)"
+                />
+                <rect
+                  x="372"
+                  y="160"
+                  width="48"
+                  height="87"
+                  rx="22"
+                  transform="rotate(9 396 202)"
+                />
+              </g>
               <path
-                d="M261 232q9 11 19 -4q9 14 19 3M276 222h8l-4 5zM185 218l25 6m-22 13 23 -4m140 -13 14 -5m-15 15 15 4"
+                stroke="white"
+                stroke-width="3"
+                d="M137 184q-5 11 0 29m270 -34q4 10 0 25"
               />
-            </g>
-            <path d="M130 388q-3 -41 44 -42q40 0 43 43" fill="white" />
-            <path d="M151 382l3 -12m15 13 4 -13" stroke-width="3" />
-            <path
-              d="M198 383L222 269Q223 259 234 259H449Q461 259 458 272L434 384Z"
-              fill="#b8c7ff"
-            />
-            <path d="M209 381l23 -108h218" stroke="white" stroke-width="3" />
-            <rect
-              x="113"
-              y="383"
-              width="323"
-              height="18"
-              rx="9"
-              fill="#eef1ff"
-            />
-            <path
-              d="M307 311l-15 12 14 11m41 -23 14 12 -15 11m-13 -32 -13 42"
-              stroke="var(--blue)"
-              stroke-width="8"
-            />
-            <path d="M509 351q35 -7 24 17q-6 9 -23 9" />
-            <path
-              fill="var(--blue)"
-              d="M466 338H517L513 390Q512 401 491 401Q470 401 469 390Z"
-            />
-            <path
-              class="steam"
-              d="M483 322c-15 -14 15 -20 0 -34m17 33q-7 -7 2 -18"
-              stroke-width="4"
-            />
-            <path
-              stroke="white"
-              d="M482 364q2 -10 10 -3q9 -7 9 3q0 5 -9 12z"
-              fill="white"
-            />
-          </svg>
-        </button>
+              <g class="eyes" fill="white" stroke="none">
+                <ellipse cx="237" cy="187" rx="26" ry="34" />
+                <ellipse cx="322" cy="187" rx="26" ry="34" />
+                <g id="gaze" fill="currentColor">
+                  <ellipse cx="241" cy="193" rx="12" ry="21" />
+                  <ellipse cx="326" cy="193" rx="12" ry="21" />
+                </g>
+              </g>
+              <g stroke="white" stroke-width="4">
+                <path class="sleep" d="M214 191q22 20 44 0m42 0q22 20 44 0" />
+                <path
+                  d="M261 232q9 11 19 -4q9 14 19 3M276 222h8l-4 5zM185 218l25 6m-22 13 23 -4m140 -13 14 -5m-15 15 15 4"
+                />
+              </g>
+              <path d="M130 388q-3 -41 44 -42q40 0 43 43" fill="white" />
+              <path d="M151 382l3 -12m15 13 4 -13" stroke-width="3" />
+              <path
+                d="M198 383L222 269Q223 259 234 259H449Q461 259 458 272L434 384Z"
+                fill="#b8c7ff"
+              />
+              <path d="M209 381l23 -108h218" stroke="white" stroke-width="3" />
+              <rect
+                x="113"
+                y="383"
+                width="323"
+                height="18"
+                rx="9"
+                fill="#eef1ff"
+              />
+              <path
+                d="M307 311l-15 12 14 11m41 -23 14 12 -15 11m-13 -32 -13 42"
+                stroke="var(--blue)"
+                stroke-width="8"
+              />
+              <path d="M509 351q35 -7 24 17q-6 9 -23 9" />
+              <path
+                fill="var(--blue)"
+                d="M466 338H517L513 390Q512 401 491 401Q470 401 469 390Z"
+              />
+              <path
+                class="steam"
+                d="M483 322c-15 -14 15 -20 0 -34m17 33q-7 -7 2 -18"
+                stroke-width="4"
+              />
+              <path
+                stroke="white"
+                d="M482 364q2 -10 10 -3q9 -7 9 3q0 5 -9 12z"
+                fill="white"
+              />
+            </svg></button
+          ><small class="hint">✦ Tap cat to nap</small>
+        </div>
       </section>
       <section id="work">
         <div class="row">
@@ -284,7 +300,7 @@
             <a href="https://github.com/Melloozzz/BalikGamit">View code ↗</a>
           </article>
         </div>
-        <article class="sample">
+        <article class="sample" id="tracking">
           <small>03 / Virtual assistance · Google Sheets</small>
           <h3>Data entry & tracking</h3>
           <p>
