@@ -1,3 +1,4 @@
+import { updateMood } from "./buddy";
 import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/space-grotesk/index.css";
 import {
@@ -89,6 +90,8 @@ followScroll();
 const track = document.querySelector("audio")!;
 track.volume = 0.35;
 const prompts: Record<string, string> = {
+  pet: "Purrrrr…",
+  sneeze: "Achoo!",
   sleep: "Zzz… tap the eyes to wake",
   music: "Now playing • tap headphones to pause",
   type: "Click, click… shipped!",
@@ -143,6 +146,7 @@ function react(action: string) {
   playEffect(action);
   if (action !== "music") track.pause();
   art.dataset.state = action;
+  updateMood(art, action);
   hint.textContent = prompts[action] ?? idle;
   art
     .querySelectorAll("button[aria-pressed]")
@@ -162,7 +166,7 @@ function react(action: string) {
   } else if (action && action !== "sleep") {
     timer = window.setTimeout(
       () => react(""),
-      action === "drink" ? 2200 : 1450,
+      action === "drink" ? 2200 : action === "pet" ? 1900 : 1450,
     );
   }
 }

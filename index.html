@@ -135,7 +135,10 @@
           </div>
         </div>
         <div class="buddy tile">
-          <small><i data-lucide="paw-print"></i> Desk buddy</small>
+          <small
+            ><i data-lucide="paw-print"></i> Desk buddy
+            <b id="mood">Calm</b></small
+          >
           <div class="art" role="group" aria-label="Play with the cat">
             <svg
               viewBox="0 0 560 470"
@@ -280,6 +283,22 @@
                   <text x="452" y="160">♪</text>
                 </g>
               </g>
+              <text
+                class="hearts"
+                x="215"
+                y="52"
+                fill="#e44873"
+                stroke="none"
+                font-size="42"
+              >
+                ♥ ♥ ♥
+              </text>
+              <path
+                class="spray"
+                d="M320 233l27 2m-33 4 16 12m-6 -24 24 -6"
+                stroke="#8aefff"
+                stroke-width="6"
+              />
             </svg>
             <button
               data-act="sleep"
@@ -296,7 +315,12 @@
               aria-label="Laptop — click the trackpad"
             ></button>
             <button data-act="drink" aria-label="Coffee — take a sip"></button>
-            <button data-act="angry" aria-label="Tail — tease the cat"></button>
+            <button data-act="pet" aria-label="Pet the forehead"></button
+            ><button data-act="sneeze" aria-label="Boop the nose"></button
+            ><button
+              data-act="angry"
+              aria-label="Tail — tease the cat"
+            ></button>
           </div>
           <audio preload="none" loop src="/assets/buddy.mp3"></audio
           ><button id="mute" aria-pressed="false" aria-label="Mute cat sounds">
@@ -321,9 +345,19 @@
             data-effect="angry"
             src="/assets/angry.mp3"
           ></audio>
-          <span class="hint" role="status"
-            >Try the eyes, headphones, laptop, cup or tail</span
-          >
+          <audio data-effect="pet" src="/assets/pet.mp3"></audio
+          ><audio data-effect="sneeze" src="/assets/sneeze.mp3"></audio>
+          <div class="buddy-actions">
+            <button id="ask" aria-haspopup="dialog">Chat with Buddy ↗</button
+            ><button
+              id="badges"
+              aria-label="Show achievements"
+              aria-haspopup="dialog"
+            >
+              ★ 0/4
+            </button>
+          </div>
+          <span class="hint" role="status">Pet my head or tap my nose</span>
         </div>
         <div class="tools tile">
           <small>My toolkit</small>
@@ -437,5 +471,38 @@
         ><a href="#top">Back to top ↑</a>
       </div>
     </footer>
+    <dialog id="chat" aria-labelledby="chat-title">
+      <div class="chat-head">
+        <h3 id="chat-title">Desk Buddy</h3>
+        <button aria-label="Close chat">×</button>
+      </div>
+      <small>Portfolio FAQ · Messages stay on this page</small>
+      <div id="log" role="log" aria-label="Conversation">
+        <p>
+          Hi! I’m Jenwille’s desk cat. Want to see a project or find out how to
+          hire him?
+        </p>
+      </div>
+      <div id="suggest">
+        <button>Projects</button><button>Services</button
+        ><button>Hire Jenwille</button><button>Cat tricks</button>
+      </div>
+      <form>
+        <input
+          maxlength="240"
+          aria-label="Ask Buddy"
+          placeholder="Ask about Jenwille…"
+          required
+          autocomplete="off"
+        /><button>Send</button>
+      </form>
+    </dialog>
+    <dialog id="awards" aria-labelledby="awards-title">
+      <div class="chat-head">
+        <h3 id="awards-title">Buddy badges</h3>
+        <button aria-label="Close badges">×</button>
+      </div>
+      <div id="list"></div>
+    </dialog>
   </body>
 </html>

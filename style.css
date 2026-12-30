@@ -609,3 +609,197 @@ footer .row {
 #mute:hover {
   background: #ffffffa3;
 }
+.buddy {
+  padding-bottom: 85px;
+}
+.buddy .hint {
+  bottom: 65px;
+}
+#mood {
+  font-size: 11px;
+  font-weight: 600;
+}
+.buddy-actions {
+  position: absolute;
+  bottom: 13px;
+  display: flex;
+  gap: 7px;
+}
+.buddy-actions button,
+#chat form button {
+  background: #102238;
+  color: #effff9;
+  border-radius: 14px;
+  padding: 11px 16px;
+  font-size: 13px;
+}
+#badges {
+  background: #ffffff80;
+  color: #123b43;
+}
+.art [data-act="pet"] {
+  z-index: 1;
+  inset: 17% 34% 70%;
+}
+.art [data-act="sneeze"] {
+  inset: 44% 42% 45%;
+  z-index: 1;
+}
+.hearts,
+.spray,
+[data-state="pet"] .eyes,
+[data-state="sneeze"] .eyes {
+  display: none;
+}
+[data-state="pet"] :is(.sleep, .hearts),
+[data-state="sneeze"] :is(.sleep, .spray) {
+  display: block;
+}
+[data-state="pet"] .hearts {
+  animation: rise 1s 2;
+}
+[data-state="pet"] .head {
+  animation: bop 1s 2;
+}
+[data-state="sneeze"] .head {
+  animation: achoo 0.55s;
+}
+[data-state="sneeze"] .spray {
+  animation: rise 0.6s both;
+}
+[data-state="angry"][data-heat="2"] .head {
+  animation-duration: 0.1s;
+}
+[data-state="angry"][data-heat="3"] .head {
+  animation: huff 1.4s;
+  filter: drop-shadow(0 0 12px coral);
+}
+.art:is(:not([data-state]), [data-state=""]) .eyes {
+  transform-origin: 280px 187px;
+  animation: blink 6s infinite;
+}
+.art:is(:not([data-state]), [data-state=""]) .paw {
+  animation: idleTap 14s infinite;
+}
+@keyframes idleTap {
+  0%,
+  82%,
+  86%,
+  90%,
+  100% {
+    transform: none;
+  }
+  84%,
+  88% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes blink {
+  0%,
+  93%,
+  97%,
+  100% {
+    transform: none;
+  }
+  95% {
+    transform: scaleY(0.04);
+  }
+}
+@keyframes achoo {
+  35% {
+    transform: rotate(-7deg);
+  }
+  55% {
+    transform: translateY(22px) rotate(8deg);
+  }
+}
+@keyframes huff {
+  25%,
+  70% {
+    transform: translateY(-15px) rotate(12deg);
+  }
+}
+dialog {
+  background: #102238;
+  color: #eff7ff;
+  border: 1px solid #425972;
+  padding: 22px;
+  width: min(430px, 94vw);
+  border-radius: 24px;
+  max-height: 92dvh;
+}
+dialog::backdrop {
+  background: #020915b8;
+  backdrop-filter: blur(5px);
+}
+.chat-head,
+#chat form,
+#suggest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chat-head {
+  justify-content: space-between;
+}
+.chat-head button {
+  font-size: 28px;
+  width: 38px;
+}
+#log {
+  height: min(300px, 39dvh);
+  overflow: auto;
+  margin: 16px 0;
+}
+dialog p {
+  font-size: 14px;
+  line-height: 1.5;
+  background: #1b334a;
+  border-radius: 16px;
+  padding: 12px;
+  margin: 8px 0;
+  width: fit-content;
+  max-width: 92%;
+  overflow-wrap: anywhere;
+}
+dialog p a {
+  margin-top: 8px;
+  color: var(--mint);
+  font-size: 14px;
+}
+#log .mine,
+#chat form button {
+  background: var(--mint);
+  color: #112538;
+  margin-left: auto;
+}
+#suggest {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+#suggest button {
+  border: 1px solid #47647a;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+#chat input {
+  background: #071523;
+  color: white;
+  border: 1px solid #456079;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 16px;
+  min-width: 0;
+  flex: 1;
+}
+@media (max-width: 380px) {
+  .buddy small {
+    left: 12px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  #mute {
+    right: 8px;
+  }
+}
