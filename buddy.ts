@@ -95,7 +95,7 @@ function syncLauncher() {
   mini.hidden = artwork.getBoundingClientRect().bottom > 0;
   askButton.setAttribute("aria-expanded", String(chat.open));
   mini.setAttribute("aria-expanded", String(chat.open));
-  mini.title = chat.open ? "Minimize chat" : "Chat with Desk Buddy";
+  mini.title = chat.open ? "Minimize chat" : "Chat with Chocnut";
   mini.setAttribute("aria-label", mini.title);
 }
 new IntersectionObserver(syncLauncher).observe(artwork);
@@ -137,6 +137,7 @@ for (const dialog of [chat, awards])
   dialog.querySelector("button")!.onclick = () => dialog.close();
 type Reply = [RegExp, string, string?, string?];
 const replies: Reply[] = [
+  [/your name|who are you|pangalan mo/, "I’m Chocnut, Jenwille’s desk cat!"],
   [
     /résumé|resume|\bcv\b/,
     "Here’s his résumé.",
@@ -208,7 +209,7 @@ const replies: Reply[] = [
     "#services",
   ],
   [
-    /cat|buddy|tricks?|badges?|pet/,
+    /cat|buddy|chocnut|tricks?|badges?|pet/,
     "Pet my forehead, tap my nose or try my headphones. There are seven reactions and four hidden badges.",
   ],
   [
@@ -242,7 +243,7 @@ async function ask(question: string, local = false) {
   if (!local && /^https?:$/.test(location.protocol)) {
     chat.setAttribute("aria-busy", "true");
     controls.forEach((b) => (b.disabled = true));
-    response.textContent = "Buddy is thinking…";
+    response.textContent = "Chocnut is thinking…";
     log.scrollTop = log.scrollHeight;
     try {
       const result = await fetch("/api/chat", {
