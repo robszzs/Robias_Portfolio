@@ -466,6 +466,14 @@ footer .row {
 .art {
   position: relative;
 }
+.buddy,
+.buddy *,
+#mini-buddy,
+#mini-buddy * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .art button {
   position: absolute;
   touch-action: manipulation;
